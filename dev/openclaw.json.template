@@ -1,0 +1,87 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/root/.openclaw",
+      "model": {
+        "primary": "anthropic/claude-opus-4-6"
+      },
+      "compaction": { "mode": "safeguard" },
+      "maxConcurrent": 2,
+      "subagents": { "maxConcurrent": 4 },
+      "typingMode": "instant",
+      "thinkingDefault": "low",
+      "blockStreamingDefault": "on",
+      "blockStreamingBreak": "message_end",
+      "blockStreamingCoalesce": { "minChars": 3000, "idleMs": 5000 },
+      "verboseDefault": "${VERBOSE_DEFAULT}"
+    }
+  },
+  "tools": {
+    "allow": ["browser"]
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "docker-chrome",
+    "profiles": {
+      "docker-chrome": {
+        "driver": "existing-session",
+        "color": "#4A90D9"
+      }
+    }
+  },
+  "messages": {
+    "groupChat": {
+      "historyLimit": 100
+    },
+    "ackReaction": "",
+    "suppressToolErrors": ${SUPPRESS_TOOL_ERRORS}
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": { "enabled": true },
+        "session-memory": { "enabled": true },
+        "protect-config": { "enabled": true }
+      }
+    }
+  },
+  "channels": {
+    "slack": {
+      "mode": "socket",
+      "enabled": true,
+      "botToken": "${SLACK_BOT_TOKEN}",
+      "appToken": "${SLACK_APP_TOKEN}",
+      "groupPolicy": "open",
+      "requireMention": false,
+      "allowBots": false,
+      "replyToMode": "all",
+      "replyToModeByChatType": {
+        "channel": "all"
+      },
+      "dm": {
+        "enabled": false
+      },
+      "historyLimit": 50
+    }
+  },
+  "plugins": {
+    "allow": ["browser", "slack"],
+    "entries": {
+      "slack": { "enabled": true }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "auth": {
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "controlUi": {
+      "allowInsecureAuth": true,
+      "dangerouslyAllowHostHeaderOriginFallback": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "trustedProxies": ["172.17.0.0/16", "192.168.65.0/24", "host.docker.internal"]
+  }
+}

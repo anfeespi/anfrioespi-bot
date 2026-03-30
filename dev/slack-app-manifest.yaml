@@ -1,0 +1,28 @@
+display_information:
+  name: Anfrioespi Bot
+  description: AI-powered PR review bot. Posts PR URLs, gets brutally honest code reviews.
+  background_color: "#8B0000"
+  long_description: |
+    Anfrioespi Bot is "The Critic" -- an AI code reviewer that watches a Slack channel for
+    GitHub PR URLs, performs deep code analysis, and submits detailed reviews directly on GitHub.
+    Reviews include inline comments, severity ratings (BLOCKER/WARNING/LOW), tier ratings (S-F),
+    and an approve/request-changes decision.
+features:
+  bot_user:
+    display_name: The Critic
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - channels:history
+      - channels:read
+      - chat:write
+      - reactions:read
+      - reactions:write
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.channels
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

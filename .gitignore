@@ -1,0 +1,77 @@
+# Credentials & Secrets
+.env
+.env.prod
+.env.local
+.env.*
+openclaw.json
+openclaw.json.backup
+openclaw.json.bak
+
+# Device pairings
+devices/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Session data
+agents/
+subagents/
+
+# Cloned repos
+repos/
+
+# Temporary files
+tmp/
+temp/
+*.patch
+
+# Node.js
+node_modules/
+package.json
+package-lock.json
+
+# OpenClaw runtime
+.openclaw/
+extensions/
+
+# Runtime logs
+logs/
+
+# OpenClaw backup/clobbered configs
+openclaw.json.bak.*
+openclaw.json.clobbered.*
+
+# Browser data
+browser/
+
+# Completions
+completions/
+
+# Uploads & media runtime files
+uploads/
+media/inbound/
+
+# Screenshots
+*.png
+
+# Update check
+update-check.json
+
+# Credentials
+credentials/
+
+# Claude Code local settings
+.claude/settings.local.json
+.claude/plans/
+
+# Device identity & auth tokens
+identity/
+
+# Memory database
+memory/main.sqlite
+
+# Cron runtime
+cron/

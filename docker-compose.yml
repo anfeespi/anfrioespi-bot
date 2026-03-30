@@ -1,0 +1,60 @@
+services:
+  # Development environment - mounts local repo for live editing
+  openclaw-dev:
+    profiles: ["dev"]
+    build:
+      context: .
+    container_name: anfrioespi-bot-dev
+    ports:
+      - "${OPENCLAW_PORT:-18789}:18789"
+      - "9222:9222"
+    volumes:
+      - ./:/root/.openclaw
+      - ~/.gitconfig:/root/.gitconfig:ro
+      - ~/.config/gh:/root/.config/gh:ro
+    environment:
+      - ENV_FILE=.env
+      # Slack
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_APP_TOKEN=${SLACK_APP_TOKEN}
+      # Anthropic
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # GitHub
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GH_TOKEN=${GITHUB_TOKEN}
+      # Gateway
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-dev-token-local}
+      # OpenClaw behavior (dev: verbose, show errors)
+      - VERBOSE_DEFAULT=on
+      - SUPPRESS_TOOL_ERRORS=false
+    restart: unless-stopped
+
+  # Production environment
+  openclaw-prod:
+    profiles: ["prod"]
+    build:
+      context: .
+    container_name: anfrioespi-bot-prod
+    ports:
+      - "${OPENCLAW_PORT:-18789}:18789"
+      - "9222:9222"
+    volumes:
+      - ./:/root/.openclaw
+      - ~/.gitconfig:/root/.gitconfig:ro
+      - ~/.config/gh:/root/.config/gh:ro
+    environment:
+      - ENV_FILE=.env.prod
+      # Slack
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_APP_TOKEN=${SLACK_APP_TOKEN}
+      # Anthropic
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # GitHub
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GH_TOKEN=${GITHUB_TOKEN}
+      # Gateway
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-dev-token-local}
+      # OpenClaw behavior (prod: quiet, hide errors)
+      - VERBOSE_DEFAULT=off
+      - SUPPRESS_TOOL_ERRORS=true
+    restart: always
